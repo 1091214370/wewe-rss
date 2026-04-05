@@ -1,8 +1,8 @@
-import { Controller, Get, Response, Render } from '@nestjs/common';
+import { Controller, Get, Render, Request, Response } from '@nestjs/common';
 import { AppService } from './app.service';
 import { ConfigService } from '@nestjs/config';
 import { ConfigurationType } from './configuration';
-import { Response as Res } from 'express';
+import { Request as Req, Response as Res } from 'express';
 
 @Controller()
 export class AppController {
@@ -32,10 +32,18 @@ export class AppController {
 
   @Get('/dash*')
   @Render('index.hbs')
-  dashRender() {
-    const { originUrl: weweRssServerOriginUrl } =
+  dashRender(@Request() req: Req) {
+    const { originUrl } =
       this.configService.get<ConfigurationType['feed']>('feed')!;
     const { code } = this.configService.get<ConfigurationType['auth']>('auth')!;
+    const forwardedProto = req.headers['x-forwarded-proto'];
+    const forwardedHost = req.headers['x-forwarded-host'] || req.headers.host;
+    const protocol =
+      typeof forwardedProto === 'string' ? forwardedProto : req.protocol;
+    const host =
+      typeof forwardedHost === 'string' ? forwardedHost : forwardedHost?.[0];
+    const weweRssServerOriginUrl =
+      protocol && host ? `${protocol}://${host}` : originUrl;
 
     return {
       weweRssServerOriginUrl,
