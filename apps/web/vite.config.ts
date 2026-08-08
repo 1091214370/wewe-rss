@@ -19,6 +19,7 @@ export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(packageJson.version),
   },
+  
   plugins: [
     react(),
     !isProd
@@ -48,4 +49,11 @@ export default defineConfig({
     emptyOutDir: true,
     outDir: resolve(projectRootDir, '..', 'server', 'client'),
   },
+  server: {
+    allowedHosts: [
+      '*'
+    ],
+   
+  },
 });
+

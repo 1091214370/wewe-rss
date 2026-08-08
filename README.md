@@ -165,7 +165,7 @@ pnpm run start:server
 3. 执行 `pnpm install && pnpm run build:web && pnpm dev` 
    
    ⚠️ **注意：此命令仅用于本地开发，不要用于部署！**
-4. 前端访问 `http://localhost:5173`，后端访问 `http://localhost:4000`
+4. 前端访问 `http://localhost:5173`，后端访问 ` http://localhost:4000`
 
 ## ⚠️ 风险声明
 
